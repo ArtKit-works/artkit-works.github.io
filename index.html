@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ArtKit</title>
 <meta name="description" content="ArtKit은 일러스트레이터가 이끄는 그림 · 앱 스튜디오예요. 뽀모도로 타이머 앱 TockPet을 만들어요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ArtKit">
+<meta property="og:title" content="ArtKit · 그림으로 만드는 작은 세계">
+<meta property="og:description" content="ArtKit은 일러스트레이터가 이끄는 그림 · 앱 스튜디오예요. 뽀모도로 타이머 앱 TockPet을 만들어요.">
+<meta property="og:url" content="https://artkit-works.github.io/">
+<meta property="og:image" content="https://artkit-works.github.io/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/logo.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap">
 <style>
@@ -207,7 +216,7 @@ btn.addEventListener('click',()=>{const o=box.classList.toggle('open');btn.setAt
 document.addEventListener('click',e=>{if(!box.contains(e.target)){box.classList.remove('open');btn.setAttribute('aria-expanded',false)}});
 box.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',async()=>{
   const act=b.dataset.act;
-  if(act==='fb'){window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(SITE),'fbshare','width=600,height=500');return}
+  if(act==='fb'){window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(SITE),'_blank','noopener');return}
   if(act==='sheet'&&navigator.share){try{await navigator.share({title:TITLE,url:SITE})}catch(e){}return}
   const ok=await copy();
   if(act==='sheet')say(ok?'링크를 복사했어요. '+b.dataset.app+'에 붙여 넣어 주세요':'복사가 안 됐어요. '+SITE);
