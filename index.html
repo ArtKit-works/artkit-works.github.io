@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArtKit</title>
+<meta name="description" content="ArtKit은 일러스트레이터가 이끄는 그림 · 앱 스튜디오예요. 뽀모도로 타이머 앱 TockPet을 만들어요.">
+<link rel="icon" href="img/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap">
+<style>
+@font-face{font-family:G11;src:url(fonts/Galmuri11.ttf)}
+@font-face{font-family:G14;src:url(fonts/Galmuri14.ttf)}
+:root{color-scheme:light dark;--sky:#DCE6FF;--navy:#3B3561;--bg:light-dark(#fff,#1d1a33);--ink:light-dark(#2b2747,#ecebff);--sub:light-dark(#6b6790,#b9b6dc);--card:light-dark(#f4f6ff,#2a2648)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+img{image-rendering:pixelated;display:block}
+a{color:inherit}
+.w{max-width:1120px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid #3b356118}
+header .w{display:flex;align-items:center;gap:16px;height:60px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:20px}
+.logo img{width:26px}.logo small{font-weight:400;font-size:13px;color:var(--sub)}
+nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}
+nav a:hover,nav a:focus-visible{background:#3b356112;outline:none}
+h1,h2{font-weight:700;line-height:1.2;margin:0 0 16px;letter-spacing:-.01em}
+h1{font-size:clamp(36px,5.5vw,56px)}
+h2{font-size:clamp(28px,3.6vw,38px)}
+h2 small,h1 small{font-size:.5em;font-weight:400;color:var(--sub);margin-left:8px}
+p{margin:0 0 6px}.en{color:var(--sub);font-size:15px}
+.pill{display:inline-block;font:13px G11,sans-serif;padding:4px 12px;border:1.5px solid currentColor;border-radius:99px;margin-bottom:18px}
+.hero{background:var(--sky);color:var(--navy)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:56px}
+.hero .en{color:#5d5a85}
+.btns{margin-top:26px}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;margin:0 8px 8px 0}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.star{margin:0}.star img{width:100%;border-radius:18px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+section{padding-block:72px}
+.about .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px}
+.about p{font-size:17px}.about .en{margin-top:12px}
+.works{background:var(--card)}
+.wcard{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;background:var(--bg);border:2px solid var(--navy);border-radius:22px;padding:36px;margin-top:24px}
+.wcard h3{font-size:28px;margin:0 0 8px}
+.badge{display:inline-block;font-size:13px;font-weight:700;color:#1f7a5c;background:#dcf5ea;border-radius:99px;padding:3px 12px;margin-bottom:18px}
+.wcard ul{list-style:none;padding:0;margin:22px 0 0}
+.wcard li{padding-left:20px;position:relative;margin-bottom:12px}
+.wcard li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;background:#E8608A}
+.wcard li span{display:block;color:var(--sub);font-size:14px}
+h3.sub{font-size:20px;margin:40px 0 0}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:16px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grid figure{margin:0;background:var(--card);border-radius:16px;padding:10px 10px 12px;text-align:center}
+.grid img{width:100%;aspect-ratio:1;border-radius:10px}
+.grid figcaption{font-size:14px;margin-top:6px}
+.faq{background:var(--card)}
+.faq details{background:var(--bg);border-radius:14px;margin-top:12px;padding:0 22px}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;padding:18px 0;list-style:none;display:flex;gap:12px;align-items:baseline}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";font:14px G11,sans-serif;color:#E8608A}
+.faq summary::after{content:"+";margin-left:auto;font-weight:400;color:var(--sub)}
+.faq details[open] summary::after{content:"−"}
+.faq summary:focus-visible{outline:2px solid var(--navy);outline-offset:4px;border-radius:6px}
+.faq details>div{padding:0 0 18px 26px}
+.faq .en{display:block;margin-top:4px}
+.contact{background:var(--sky);color:var(--navy)}
+.contact .w{display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between}
+.contact dl{margin:16px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;font-size:18px}
+.contact dt{color:#5d5a85}.contact dd{margin:0}
+.qr{text-align:center;font-size:13px;color:#5d5a85}.qr img{width:150px;background:#fff;border-radius:12px;padding:6px;margin-bottom:6px}
+.kakao{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:12px 22px;border-radius:10px;background:#FEE500;color:#191919;font-weight:700;text-decoration:none}
+.kakao::before{content:"";width:18px;height:16px;background:#191919;border-radius:50% 50% 50% 50%/55% 55% 45% 45%}
+.note{font-size:13px;color:#5d5a85;margin-top:6px}
+footer{background:var(--navy);color:#cfd3f5;font-size:14px;padding:22px 0}
+.share{position:fixed;right:18px;bottom:18px;z-index:9;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.share-btn{width:52px;height:52px;border-radius:50%;border:2px solid var(--navy);background:var(--sky);color:var(--navy);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 0 #3b356140}
+.share-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #3b356140}
+.share-pop{display:none;background:var(--bg);border:2px solid var(--navy);border-radius:16px;padding:12px 14px;box-shadow:0 6px 0 #3b356130}
+.share.open .share-pop{display:block}
+.share-pop p{margin:0 0 8px;font:13px G11,sans-serif;color:var(--sub);text-align:center}
+.share-row{display:flex;gap:10px}
+.share-row button{width:58px;border:0;background:none;cursor:pointer;padding:0;color:var(--ink);font:11px "Noto Sans KR",sans-serif;display:flex;flex-direction:column;align-items:center;gap:4px}
+.share-row i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700}
+.s-kakao i{background:#FEE500;color:#191919;font-size:10px}
+.s-insta i{background:linear-gradient(45deg,#f9a03f,#e1306c,#833ab4);color:#fff}
+.s-fb i{background:#1877F2;color:#fff;font-size:20px}
+.s-link i{background:var(--sky);color:var(--navy)}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:10;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+@media(max-width:760px){.hero .w,.about .w,.wcard{grid-template-columns:minmax(0,1fr)}.hero .w{padding-block:36px}.wcard{padding:22px}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <a class="logo" href="#top"><img src="img/logo.png" alt="">ArtKit <small>아트킷</small></a>
+  <nav><a href="#about">About</a><a href="#works">Works</a><a href="#portfolio">Portfolio</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<div class="hero" id="top"><div class="w">
+  <div>
+    <span class="pill">Illustration &amp; App Studio</span>
+    <h1>그림으로 만드는<br>작은 세계</h1>
+    <p>ArtKit은 일러스트레이터가 이끄는 그림 · 앱 스튜디오예요.</p>
+    <p class="en">ArtKit is an illustration and app studio led by an illustrator.</p>
+    <div class="btns"><a class="btn" href="#works">TockPet 보기</a><a class="btn ghost" href="#contact">문의하기</a></div>
+  </div>
+  <figure class="star"><img src="img/new/todak.gif" alt="하트를 품에 안은 분홍 토끼 친구"></figure>
+</div></div>
+
+<section class="about" id="about"><div class="w">
+  <h2>Art + Kit,<br>그림 도구를 한 상자에</h2>
+  <div>
+    <p>여러 그림 도구를 한 상자에 모아 두듯, 그림과 이야기와 기술을 한데 모아 작은 앱과 게임을 만들어요. 캐릭터 그림부터 화면 디자인, 앱 개발까지 한 스튜디오에서 해요.</p>
+    <p class="en">Like a kit full of art tools, ArtKit brings drawing, storytelling and code together to make small apps and games. From character art to screen design and development, it all happens in one studio.</p>
+  </div>
+</div></section>
+
+<section class="works" id="works"><div class="w">
+  <h2>작업 <small>Works</small></h2>
+  <div class="wcard">
+    <div>
+      <h3>TockPet 톡펫</h3>
+      <span class="badge">Android 출시 준비 중 · Coming soon</span>
+      <p>집중한 시간만큼 귀여운 픽셀 친구가 자라나는 뽀모도로 타이머예요.</p>
+      <p class="en">A Pomodoro timer where a cute pixel friend grows as you focus.</p>
+      <ul>
+        <li>알에서 깨어난 친구와 함께 집중하고 키워요<span>Hatch a friend and focus together</span></li>
+        <li>아침부터 밤까지, 시계를 따라 바뀌는 하늘과 날씨<span>A sky that changes with the time of day</span></li>
+        <li>마을, 도감, 꾸미기로 모으는 즐거움<span>A village, a collection book and dress-up</span></li>
+      </ul>
+    </div>
+    <figure class="star"><img src="img/new/dahong.gif" alt="불꽃 양 다홍이 폴짝 뛰며 불씨를 튀기는 모습"></figure>
+  </div>
+</div></section>
+
+<section id="portfolio"><div class="w">
+  <h2>그림 <small>Portfolio</small></h2>
+  <p>귀엽고 말랑한 캐릭터를 작은 칸 안에 담아요.</p>
+  <p class="en">Soft, cute characters in tiny pixel squares.</p>
+  <h3 class="sub">TockPet 친구들</h3>
+  <div class="grid" id="tock"></div>
+  <h3 class="sub">새 친구 스케치</h3>
+  <div class="grid" id="sketch"></div>
+</div></section>
+
+<section class="faq" id="faq"><div class="w">
+  <h2>자주 묻는 질문 <small>FAQ</small></h2>
+  <details><summary>TockPet은 언제 출시되나요?</summary><div><p>현재 Android 출시를 준비하고 있습니다. 출시일이 정해지면 카카오톡 채널과 인스타그램에서 가장 먼저 안내해 드리겠습니다.<span class="en">We are preparing the Android release. The date will be announced first on our KakaoTalk channel and Instagram.</span></p></div></details>
+  <details><summary>iPhone에서도 쓸 수 있나요?</summary><div><p>Android 버전을 먼저 출시하고, iPhone 버전은 이후에 준비할 예정입니다.<span class="en">Android comes first. An iPhone version is planned for later.</span></p></div></details>
+  <details><summary>출시 소식은 어떻게 받나요?</summary><div><p>카카오톡 채널 아트킷(ArtKit)을 추가하시면 출시와 사전 등록 소식을 가장 먼저 받아 보실 수 있습니다.<span class="en">Add our KakaoTalk channel ArtKit to hear about the launch and pre-registration first.</span></p></div></details>
+  <details><summary>그림 작업을 의뢰할 수 있나요?</summary><div><p>네, 가능합니다. 작업 내용, 사용 용도(개인 · 상업), 원하시는 일정, 참고 이미지를 메일이나 카카오톡으로 보내 주시면 확인 후 견적과 진행 가능 여부를 안내해 드립니다.<span class="en">Yes. Send us the details, usage (personal or commercial), schedule and references by mail or KakaoTalk, and we will reply with a quote.</span></p></div></details>
+  <details><summary>협업 · 굿즈 · 콜라보 제안은 어디로 하나요?</summary><div><p>회사(또는 성함), 협업 내용, 희망 일정을 artkitworks@gmail.com으로 보내 주시면 검토 후 회신드립니다.<span class="en">Please email artkitworks@gmail.com with who you are, the idea and the timeline.</span></p></div></details>
+  <details><summary>앱에서 오류가 생기면 어떻게 하나요?</summary><div><p>휴대폰 기종, 앱 버전, 문제가 생긴 화면을 카카오톡이나 메일로 알려 주시면 빠르게 확인하겠습니다. 화면 캡처를 함께 보내 주시면 더 좋습니다.<span class="en">Tell us your phone model, app version and what happened, with a screenshot if you can.</span></p></div></details>
+</div></section>
+
+<section class="contact" id="contact"><div class="w">
+  <div>
+    <h2>문의 <small>Contact</small></h2>
+    <p>그림 작업, 협업, TockPet 소식 모두 편하게 연락 주세요.</p>
+    <dl>
+      <dt>Mail</dt><dd><a href="mailto:artkitworks@gmail.com">artkitworks@gmail.com</a></dd>
+      <dt>Instagram</dt><dd><a href="https://www.instagram.com/artkit.works/">@artkit.works</a></dd>
+    </dl>
+    <a class="kakao" id="kakao" href="https://pf.kakao.com/_EXwDX/chat">카카오톡으로 문의하기</a>
+    <p class="note">카카오톡 채널 아트킷(ArtKit) · 1:1 채팅</p>
+  </div>
+  <div class="qr"><img src="img/qr_site.png" alt="artkit-works.github.io QR 코드">artkit-works.github.io</div>
+</div></section>
+
+<footer><div class="w">© ArtKit · TockPet · <a href="https://artkit.notion.site/TockPet-426f45ee130081229410fcd7c62ad676">개인정보처리방침</a> · 글꼴 Galmuri (<a href="fonts/OFL.txt">OFL</a>)</div></footer>
+
+<div class="share" id="share">
+  <div class="share-pop" id="sharePop" role="dialog" aria-label="공유하기">
+    <p>ArtKit 공유하기</p>
+    <div class="share-row">
+      <button class="s-kakao" data-act="sheet" data-app="카카오톡"><i>TALK</i>카카오톡</button>
+      <button class="s-insta" data-act="sheet" data-app="인스타그램"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></i>인스타그램</button>
+      <button class="s-fb" data-act="fb"><i>f</i>페이스북</button>
+      <button class="s-link" data-act="copy"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></i>링크 복사</button>
+    </div>
+  </div>
+  <button class="share-btn" id="shareBtn" aria-label="공유하기" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const T=[['todak','토닥'],['jjakkung','짝꿍'],['mungge','뭉게'],['mallang','말랑 · 알에서 최종까지'],['isul','이슬'],['pogeun_A','포근 · 최종']];
+const S=[['alssong','알쏭'],['jjirit','찌릿'],['yuyu','유유'],['bingbing','빙빙'],['baebae','배배']];
+const card=([n,k])=>`<figure><img src="img/new/${n}.gif" alt="${k}" loading="lazy"><figcaption>${k}</figcaption></figure>`;
+document.getElementById('tock').innerHTML=T.map(card).join('');
+document.getElementById('sketch').innerHTML=S.map(card).join('');
+}
+</script>
+<script>
+{
+const SITE='https://artkit-works.github.io/';
+const TITLE='ArtKit 아트킷 · 그림으로 만드는 작은 세계';
+const box=document.getElementById('share'),btn=document.getElementById('shareBtn'),toast=document.getElementById('toast');
+let t;
+const say=m=>{toast.textContent=m;toast.classList.add('show');clearTimeout(t);t=setTimeout(()=>toast.classList.remove('show'),2600)};
+const copy=async()=>{try{await navigator.clipboard.writeText(SITE);return true}catch(e){const a=document.createElement('textarea');a.value=SITE;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}};
+btn.addEventListener('click',()=>{const o=box.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+document.addEventListener('click',e=>{if(!box.contains(e.target)){box.classList.remove('open');btn.setAttribute('aria-expanded',false)}});
+box.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',async()=>{
+  const act=b.dataset.act;
+  if(act==='fb'){window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(SITE),'fbshare','width=600,height=500');return}
+  if(act==='sheet'&&navigator.share){try{await navigator.share({title:TITLE,url:SITE})}catch(e){}return}
+  const ok=await copy();
+  if(act==='sheet')say(ok?'링크를 복사했어요. '+b.dataset.app+'에 붙여 넣어 주세요':'복사가 안 됐어요. '+SITE);
+  else say(ok?'링크를 복사했어요':'복사가 안 됐어요. '+SITE);
+}));
+}
+</script>
+</body>
+</html>
